@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/*"
+  # Replace 'YOUR_PROJECT_ID' with your actual Firebase Project ID and adjust region as needed.
+  # Example: https://us-central1-myproject.cloudfunctions.net/api/:splat
+  to = "https://us-central1-YOUR_PROJECT_ID.cloudfunctions.net/api/:splat"
+  status = 200
+  force = true
+
+# Fallback rule for Single Page Application (SPA) routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,6 @@
+{
+  "name": "YouTube Trending Dashboard",
+  "description": "실시간 유튜브 인기 급상승 동영상을 카테고리별로 필터링하고 모달을 통해 간편하게 시청할 수 있는 대시보드입니다. 다크모드가 기본 지원되며 YouTube Data API v3 연동이 가능합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

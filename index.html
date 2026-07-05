@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Suppress cross-origin/benign third-party script errors (e.g., from YouTube iframe/player API)
+      // to prevent them from bubbling up to the platform runner.
+      window.addEventListener('error', function(event) {
+        if (
+          event.message === 'Script error.' ||
+          !event.filename ||
+          (event.filename && event.filename.indexOf(window.location.origin) === -1)
+        ) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+          return true;
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function(event) {
+        if (
+          event.reason && 
+          (event.reason.message === 'Script error.' || 
+           (event.reason.stack && event.reason.stack.indexOf(window.location.origin) === -1))
+        ) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+          return true;
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
